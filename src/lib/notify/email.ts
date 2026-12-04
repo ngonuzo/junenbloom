@@ -7,6 +7,8 @@ export interface EmailMessage {
   subject: string;
   text: string;
   html?: string;
+  /** Where replies go, e.g. the customer who wrote in. */
+  replyTo?: string;
 }
 
 export function emailConfigured(): boolean {
@@ -35,6 +37,7 @@ export async function sendEmail(msg: EmailMessage): Promise<{ ok: boolean; error
         subject: msg.subject,
         text: msg.text,
         html: msg.html,
+        ...(msg.replyTo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(msg.replyTo) ? { reply_to: msg.replyTo } : {}),
       }),
     });
     if (!res.ok) return { ok: false, error: `Resend responded ${res.status}` };

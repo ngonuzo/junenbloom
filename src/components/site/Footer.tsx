@@ -42,6 +42,11 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
+                  <a href={SITE.phoneHref} className="link-quiet text-ivory hover:text-gold">
+                    {SITE.phone}
+                  </a>
+                </li>
+                <li>
                   <a
                     href={SITE.instagramUrl}
                     target="_blank"

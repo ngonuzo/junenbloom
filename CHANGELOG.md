@@ -36,6 +36,12 @@ All notable changes to the June & Bloom Lifestyle Company website are recorded h
 - **2026-11-25:** Orders, inquiries, products, slots and settings are now saved in the Neon Postgres database whenever DATABASE_URL is set (Vercel), and in the local .data file otherwise. Saves are conditional on the version read, and clashing requests are retried, so simultaneous orders keep distinct numbers and stock is never oversold. A new database is seeded with the starting catalogue on first visit. Tests run against an in-memory Postgres.
 - **2026-11-25:** Founders' sign-in (FR-80, T8.1): one-time email link (15 minutes, single use, sent via Resend) for the emails in ADMIN_EMAILS, then a signed 14-day session cookie. Middleware protects every /admin page; the store API refuses admin data and admin actions without a session, while orders, inquiries, contact messages and notify-me stay public. Placeholder allow-list removed; Sign out added. Locally without AUTH_SECRET the dashboard stays open.
 
+
+## 2026-12-03: Phone number and message alerts
+
+- Phone number +1 (647) 449-1500 shown in the footer, on the Contact page and on order pages.
+- Contact form messages and styling inquiries now email the founders straight away; replying to the alert answers the sender.
+
 ## 2026-11-25: Card payments through Square
 
 - New Pay step at checkout. Card details go into Square's secure form; the server charges the total it calculated itself.

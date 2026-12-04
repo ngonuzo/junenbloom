@@ -12,6 +12,7 @@ import {
   type InquiryStatus,
 } from "@/lib/db/store";
 import { adminFromRequest } from "@/lib/auth/guard";
+import { alertContactMessage, alertStylingInquiry } from "@/lib/notify/founder-alerts";
 
 /** Actions anyone on the public site may take. Everything else needs a signed-in founder. */
 const PUBLIC_ACTIONS = new Set(["create_order", "create_inquiry", "notify_me", "contact_message"]);
@@ -37,7 +38,7 @@ export async function POST(req: Request) {
   }
   try {
     // Each action reads, changes and saves the store; a save clash reruns it from a fresh read.
-    return await withStoreRetry(() => handle(body));
+    return await withStoreRetry(() => handle(body, new URL(req.url).origin));
   } catch (err) {
     if (err instanceof StoreConflictError) {
       return NextResponse.json({ ok: false, error: "We were busy. Please try again." }, { status: 503 });
@@ -50,7 +51,7 @@ export async function POST(req: Request) {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-async function handle(body: any): Promise<NextResponse> {
+async function handle(body: any, origin: string): Promise<NextResponse> {
   {
     const { action } = body;
 
@@ -64,6 +65,7 @@ async function handle(body: any): Promise<NextResponse> {
 
     if (action === "create_inquiry") {
       const inquiry = await createInquiryInStore(body.payload);
+      await alertStylingInquiry(inquiry, origin);
       return NextResponse.json({ ok: true, inquiry });
     }
 
@@ -95,6 +97,7 @@ async function handle(body: any): Promise<NextResponse> {
         createdAt: new Date().toISOString(),
       });
       await writeStore(store);
+      await alertContactMessage(store.contactMessages[0]);
       return NextResponse.json({ ok: true });
     }
 

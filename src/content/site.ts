@@ -10,7 +10,7 @@ export const SITE = {
     "Custom gift boxes, styled charcuterie boards, and holiday styling, done to your taste. Delivery and pick up within the Greater Toronto Area.",
   region: "Greater Toronto Area",
   email: "info@juneandbloomlifestyle.com",
-  phone: "+1 647 449 1500",
+  phone: "+1 (647) 449-1500",
   phoneHref: "tel:+16474491500",
   instagramHandle: "juneandbloomlifestyle",
   instagramUrl: "https://www.instagram.com/juneandbloomlifestyle",

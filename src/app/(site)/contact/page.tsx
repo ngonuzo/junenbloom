@@ -16,6 +16,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
   const channels = [
     { label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
+    { label: "Phone", value: SITE.phone, href: SITE.phoneHref },
     { label: "Instagram", value: `@${SITE.instagramHandle}`, href: SITE.instagramUrl },
     ...(whatsapp ? [{ label: "WhatsApp", value: "Send a message", href: whatsapp }] : []),
   ];

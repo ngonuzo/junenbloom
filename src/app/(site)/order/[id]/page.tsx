@@ -232,6 +232,10 @@ export default async function OrderStatusPage({
             <a href={`mailto:${SITE.email}?subject=${order.publicId}`} className="link-quiet text-emerald">
               {SITE.email}
             </a>{" "}
+            or call{" "}
+            <a href={SITE.phoneHref} className="link-quiet text-emerald">
+              {SITE.phone}
+            </a>{" "}
             with your order number.
           </p>
         </Reveal>
